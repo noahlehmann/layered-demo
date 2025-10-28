@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: layered-demo
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  docker:
+    compose:
+      enabled: false
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+server:
+  address: "0.0.0.0"
+  port: 8080
